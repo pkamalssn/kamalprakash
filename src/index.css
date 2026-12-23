@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-display: "Syne", sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
@@ -11,10 +11,11 @@
   html, body {
     background-color: #040507;
     color: #F4EFE6;
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     overflow: hidden;
     height: 100%;
     width: 100%;
+    touch-action: none;
   }
 }
 
@@ -25,12 +26,20 @@
   pointer-events: none;
   z-index: 10;
   background:
-    radial-gradient(circle at center, transparent 48%, rgba(4, 5, 7, 0.86) 100%),
+    radial-gradient(circle at center, transparent 46%, rgba(4, 5, 7, 0.88) 100%),
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.014) 0px,
-      rgba(255, 255, 255, 0.014) 1px,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
       transparent 1px,
       transparent 3px
     );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
