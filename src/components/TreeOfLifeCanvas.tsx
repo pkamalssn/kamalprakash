@@ -46,7 +46,7 @@ export function TreeOfLifeCanvas({
     } else {
       const meta = BRANCH_META[activeBranch];
       const [cx, cy, cz] = meta.cam;
-      cameraFlightRef.current.camTarget.set(cx, cy, isMobile && activeBranch === 'all' ? 18.8 : cz);
+      cameraFlightRef.current.camTarget.set(cx, cy, isMobile && activeBranch === 'all' ? 24.5 : cz);
       cameraFlightRef.current.lookTarget.set(...meta.look);
       cameraFlightRef.current.flying = true;
     }
@@ -70,13 +70,13 @@ export function TreeOfLifeCanvas({
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x040507);
-    scene.fog = new THREE.FogExp2(0x040507, 0.028);
+    scene.fog = new THREE.FogExp2(0x040507, 0.025);
 
     const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 160);
     camera.position.set(
       BRANCH_META.all.cam[0],
       BRANCH_META.all.cam[1],
-      isMobileInit ? 18.8 : BRANCH_META.all.cam[2]
+      isMobileInit ? 24.5 : BRANCH_META.all.cam[2]
     );
 
     const controls = new OrbitControls(camera, renderer.domElement);
