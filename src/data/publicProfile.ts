@@ -1,9 +1,10 @@
-export type LaneId = 'all' | 'film' | 'labs' | 'quant' | 'web';
+export type BranchId = 'all' | 'film' | 'kpfx' | 'labs';
 
-export interface ProjectItem {
+export interface TimelineNode {
   id: string;
   title: string;
-  lane: Exclude<LaneId, 'all'>;
+  branch: Exclude<BranchId, 'all'>;
+  company: string;
   category: string;
   year: string;
   status: 'Released' | 'In Post' | 'Live' | 'Studio' | 'Prototype' | 'Delivered';
@@ -12,11 +13,70 @@ export interface ProjectItem {
   role: string;
   highlights: string[];
   stack: string[];
+  pos: [number, number, number];
   url?: string;
   urlLabel?: string;
   image?: string;
-  featured?: boolean;
 }
+
+export const BRANCH_META: Record<
+  BranchId,
+  {
+    code: string;
+    label: string;
+    title: string;
+    subtitle: string;
+    accent: string;
+    hex: number;
+    cam: [number, number, number];
+    look: [number, number, number];
+  }
+> = {
+  all: {
+    code: '00',
+    label: 'All Timelines',
+    title: 'Stories Have Always Been The Job',
+    subtitle:
+      'Every vertical flows from one trunk: cinema (KP Film Works), independent VFX (KPFX INC.), and servicing & systems (KP Labs).',
+    accent: '#F59E0B',
+    hex: 0xf59e0b,
+    cam: [0, 1.8, 14.2],
+    look: [0, 1.2, 0],
+  },
+  film: {
+    code: '01',
+    label: 'KP Film Works',
+    title: 'KP Film Works',
+    subtitle:
+      'Tamil screenwriting & direction. Brutalism, sea-bound horror-adventure, and viral storytelling.',
+    accent: '#F59E0B',
+    hex: 0xf59e0b,
+    cam: [-6.8, 2.2, 7.6],
+    look: [-3.8, 1.3, 1.4],
+  },
+  kpfx: {
+    code: '02',
+    label: 'KPFX INC.',
+    title: 'KPFX INC.',
+    subtitle:
+      'Independent VFX company separate from KP Labs. Built for EXR round-tripping and full-size, in-motion QC.',
+    accent: '#EF4444',
+    hex: 0xef4444,
+    cam: [2.4, 2.8, -8.6],
+    look: [0.6, 2.1, -3.8],
+  },
+  labs: {
+    code: '03',
+    label: 'KP Labs',
+    title: 'KP Labs',
+    subtitle:
+      'Servicing, AI filmmaking OS, quant execution engines, public web platforms, and interactive 3D worlds.',
+    accent: '#10B981',
+    hex: 0x10b981,
+    cam: [7.6, 2.6, 7.0],
+    look: [4.1, 2.2, 1.0],
+  },
+};
 
 export const PUBLIC_IDENTITY = {
   name: 'Kamal Prakash',
@@ -25,28 +85,8 @@ export const PUBLIC_IDENTITY = {
   labsHandle: '@kplabs_inc',
   location: 'Chennai, India',
   coordinates: '13.0827° N, 80.2707° E',
-  headline: 'A filmmaker who codes.',
-  subheadline: 'Stories have always been the job.',
-  bio: 'Tamil screenwriter and director behind KP Film Works, and founder of KP Labs. Engineering cinema-grade worlds, AI-native creative tools, quant execution systems, and high-craft digital platforms from Chennai.',
-  background:
-    'Started in Electrical & Electronics Engineering and competitive robotics before stepping into Tamil cinema as a writer-director. Today, film, software, VFX pipelines, and web architecture run as one connected studio.',
-  pillars: [
-    {
-      index: '01',
-      title: 'Scale & Atmosphere',
-      body: 'Brutalist frames, sea-bound horror-adventure, and high-density VFX worlds engineered with Leica-grade restraint.',
-    },
-    {
-      index: '02',
-      title: 'Write / Manage / Distribute',
-      body: 'Building the operating system for modern film units: WROOM for rooms, KREWHQ for preproduction, SKRIP for secure distribution.',
-    },
-    {
-      index: '03',
-      title: 'Ship in Bursts',
-      body: 'From 3,000-shot features to Three.js forests, live trading engines, and automated edit bots. Everything is tested in real workflows.',
-    },
-  ],
+  portrait: './images/kamal-portrait.jpg',
+  bio: 'Tamil screenwriter and director behind KP Film Works, founder of KPFX INC., and builder of KP Labs. Engineering cinema-grade worlds, AI-native creative tools, quant systems, and public platforms.',
   socials: [
     { label: 'X / Storyteller', handle: '@storyteller_kp', url: 'https://x.com/storyteller_kp' },
     { label: 'X / KP Labs', handle: '@kplabs_inc', url: 'https://x.com/kplabs_inc' },
@@ -55,255 +95,234 @@ export const PUBLIC_IDENTITY = {
   ],
 };
 
-export const LANES: { id: LaneId; code: string; label: string; description: string }[] = [
-  { id: 'all', code: '00', label: 'All Lanes', description: 'Everything cleared for public view' },
-  { id: 'film', code: '01', label: 'Film Works', description: 'Features, shorts & post-production slate' },
-  { id: 'labs', code: '02', label: 'KP Labs', description: 'AI filmmaking OS, VFX & edit automation' },
-  { id: 'quant', code: '03', label: 'Quant & Systems', description: 'Execution engines & fintech engineering' },
-  { id: 'web', code: '04', label: 'Web & 3D', description: 'Public sites, personal builds & Three.js' },
-];
-
-export const PROJECTS: ProjectItem[] = [
+export const TIMELINE_NODES: TimelineNode[] = [
+  // 01 // KP FILM WORKS
+  {
+    id: 'highway-kaadhali',
+    title: 'Highway Kaadhali',
+    branch: 'film',
+    company: 'KP Film Works',
+    category: 'Short Film · Viral Breakout',
+    year: '2017',
+    status: 'Released',
+    tagline: '4M+ views in 4–5 months, starring Pradeep Ranganathan.',
+    summary:
+      'The breakout short film that established Kamal Prakash’s voice and opened the doors to Tamil feature cinema.',
+    role: 'Writer & Director',
+    highlights: [
+      '4M+ organic views within months of release',
+      'Starring Pradeep Ranganathan',
+      'Multiple awards and industry recognition',
+    ],
+    stack: ['Direction', 'Screenplay', 'Viral Storytelling'],
+    pos: [-2.8, -1.5, 1.2],
+  },
+  {
+    id: 'morattu-single',
+    title: 'Morattu Single',
+    branch: 'film',
+    company: 'KP Film Works',
+    category: 'Short Film · Comedy',
+    year: '2018',
+    status: 'Released',
+    tagline: 'Cult internet comedy hit made with Pradeep Ranganathan.',
+    summary:
+      'An unexpected viral comedy hit built for pure fun with friends, proving instinct and rhythm travel fast online.',
+    role: 'Director',
+    highlights: ['Viral internet sensation', 'Collaborated with Pradeep Ranganathan'],
+    stack: ['Direction', 'Comedy', 'Pacing'],
+    pos: [-3.9, -0.2, 2.5],
+  },
   {
     id: 'kingston',
     title: 'Kingston',
-    lane: 'film',
-    category: 'Feature Film · Fantasy Horror',
+    branch: 'film',
+    company: 'KP Film Works',
+    category: 'Feature Film · Sea Fantasy Horror',
     year: '2025',
     status: 'Released',
-    tagline: 'Sea-bound fantasy horror built around ~3,000 VFX shots.',
+    tagline: 'India’s first sea fantasy adventure — ~3,000 VFX shots & ZEE5 blockbuster.',
     summary:
-      'Written and directed by Kamal Prakash under KP Film Works. A high-scale maritime fantasy-horror adventure driven by atmospheric world-building, creature FX, and relentless coastal tension.',
+      'Written and directed by Kamal Prakash (released March 7, 2025). A high-scale maritime fantasy-horror adventure across 216+ AP/TG screens and millions of streaming minutes on ZEE5 Tamil & Telugu.',
     role: 'Writer & Director',
     highlights: [
-      '~3,000 VFX shots supervised from pre-vis to final DI',
-      'Signature brutalist, maritime horror-adventure tone',
-      'Built custom preproduction & shot-tracking workflows alongside production',
+      '~3,000 VFX shots supervised from pre-vis to DI',
+      '216+ theatrical screens across AP & TG',
+      'ZEE5 Tamil & Telugu streaming blockbuster',
     ],
     stack: ['Screenwriting', 'Direction', 'VFX Supervision', 'Anamorphic'],
-    image: '/images/kingston-frame.jpg',
-    featured: true,
+    pos: [-4.4, 1.5, 1.9],
+    url: 'https://www.youtube.com/playlist?list=PL0TuWWSBjOWcFbaMFfmdVvO8bWFjgXvBx',
+    urlLabel: 'Watch Kingston Playlist',
+    image: './images/kingston-main.jpg',
   },
   {
     id: 'cbi-ragothaman',
     title: 'CBI Ragothaman',
-    lane: 'film',
+    branch: 'film',
+    company: 'KP Film Works',
     category: 'Feature Film · Investigative Thriller',
     year: '2026–27',
     status: 'In Post',
-    tagline: 'Currently in post-production following a 54-day multi-state schedule.',
+    tagline: '54 shooting days wrapped across 6 cities — currently in post-production.',
     summary:
-      'Next feature film with producer Venu Kunnappilly. Shot across Chennai, Coimbatore, Palakkad, Pollachi, Wayanad, and Mysore, now moving through assembly and post-production.',
+      'Next feature film with producer Venu Kunnappilly. Shot across Chennai, Coimbatore, Palakkad, Pollachi, Wayanad, and Mysore, now in active edit and post-production.',
     role: 'Writer & Director',
     highlights: [
       '54 shooting days wrapped across Tamil Nadu, Kerala, and Karnataka',
-      'Produced in collaboration with Venu Kunnappilly',
-      'Currently in active edit & post-production',
+      'Produced with Venu Kunnappilly',
+      'Active edit & post-production',
     ],
     stack: ['Direction', 'Screenplay', 'Post-Production'],
-    featured: true,
+    pos: [-5.1, 3.6, 0.7],
+    image: './images/kingston-ott.jpg',
+  },
+
+  // 02 // KPFX INC. (SEPARATE VFX COMPANY)
+  {
+    id: 'kpfx-studio',
+    title: 'KPFX INC.',
+    branch: 'kpfx',
+    company: 'KPFX INC.',
+    category: 'Independent VFX Company',
+    year: '2026',
+    status: 'Studio',
+    tagline: 'Separate boutique VFX company built for speed, precision, and EXR fidelity.',
+    summary:
+      'Founded out of supervising 3,000+ shots on Kingston. KPFX INC. operates independently from KP Labs as a dedicated VFX house delivering clean-up, CG, floor replacement, and DI-ready EXRs.',
+    role: 'Founder & VFX Supervisor',
+    highlights: [
+      'Mac-first boutique VFX pipeline & per-shot cost ledger',
+      'Direct EXR round-tripping to DI houses',
+      '41-shot clean-up & floor replacement commercial/MV deliveries',
+    ],
+    stack: ['EXR Pipeline', 'Compositing', 'VFX Supervision'],
+    pos: [0.4, 1.3, -3.5],
   },
   {
-    id: 'highway-kaadhali',
-    title: 'Highway Kaadhali',
-    lane: 'film',
-    category: 'Short Film',
-    year: 'Archive',
-    status: 'Released',
-    tagline: 'Early short film exploring momentum, character, and visual storytelling.',
+    id: 'kpfx-qc',
+    title: 'EXR & Shot QC Desk',
+    branch: 'kpfx',
+    company: 'KPFX INC.',
+    category: 'KPFX Pipeline · Quality Control',
+    year: '2026',
+    status: 'Live',
+    tagline: '“Final VFX means audited by us: full size, in motion.”',
     summary:
-      'A foundational short film directed by Kamal Prakash that established his visual grammar and pacing before scaling up to feature-length cinema.',
-    role: 'Director',
-    highlights: ['Early narrative showcase', 'Character-driven road framing'],
-    stack: ['Direction', 'Narrative'],
+      'Custom internal shot-review dashboard and auditing discipline ensuring every frame returned to DI passes full-resolution motion inspection.',
+    role: 'VFX Supervisor & Architect',
+    highlights: [
+      'Custom shot review dashboard for artists and supervisors',
+      'Full-resolution, in-motion frame auditing',
+    ],
+    stack: ['Review Dashboard', 'Color Pipeline', 'QC'],
+    pos: [0.9, 3.5, -4.6],
   },
+
+  // 03 // KP LABS (SERVICING, AI, QUANT & WEB)
   {
     id: 'wroom',
     title: 'WROOM',
-    lane: 'labs',
+    branch: 'labs',
+    company: 'KP Labs',
     category: 'KP Labs · AI Writers’ Room',
     year: '2026',
     status: 'Live',
     tagline: 'Nine specialized story personas plus a Showrunner in one writers’ room.',
     summary:
-      'Part of the Write / Manage / Distribute suite at KP Labs. WROOM is an AI-native writers’ room engineered for screenwriters to stress-test structure, character arcs, and scene beats.',
+      'The Write pillar of KP Labs’ Write / Manage / Distribute suite. OLED-black, sharp-edged AI writers’ room built for real screenplay structure and beat iteration.',
     role: 'Founder & Architect',
     highlights: [
-      'Nine distinct creative personas orchestrated by a Showrunner agent',
-      'Built for real screenplay structure and beat-sheet iteration',
-      'Flagship writing pillar of KP Labs',
+      '9 distinct story personas orchestrated by a Showrunner agent',
+      'Engineered for screenplay structure, not generic chat',
     ],
-    stack: ['TypeScript', 'LLM Orchestration', 'Screenwriting Systems'],
+    stack: ['TypeScript', 'LLM Orchestration', 'Screenplay Systems'],
+    pos: [3.2, 0.2, 1.5],
     url: 'https://wroomhq.com',
     urlLabel: 'wroomhq.com',
-    image: '/images/kplabs-studio.jpg',
-    featured: true,
+    image: './images/kplabs-studio.jpg',
   },
   {
     id: 'krewhq',
     title: 'KREWHQ',
-    lane: 'labs',
-    category: 'KP Labs · Preproduction OS',
+    branch: 'labs',
+    company: 'KP Labs',
+    category: 'KP Labs · Preproduction OS (The Floor)',
     year: '2026',
     status: 'Live',
-    tagline: 'Film preproduction OS with BOBBY AI assistant and offline-first unit ledger.',
+    tagline: 'Offline-first film preproduction OS + BOBBY AI assistant.',
     summary:
-      'Battle-tested on Kamal Prakash’s own feature sets. KREWHQ unifies scheduling, unit attendance, rate cards, and production prep with BOBBY, its built-in AI preproduction assistant.',
+      'The Manage pillar of KP Labs, battle-tested on Kamal Prakash’s own feature sets. Unifies scheduling, rate cards, unit attendance, and BOBBY preproduction intelligence.',
     role: 'Founder & Builder',
     highlights: [
       'BOBBY AI assistant for rapid preproduction breakdowns',
-      'Offline-capable unit ledger for real on-set conditions',
-      'Used directly on active feature film schedules',
+      'Offline-capable unit ledger built for real film locations',
     ],
     stack: ['React', 'Offline-First Sync', 'AI Assistant'],
+    pos: [4.2, 1.3, 2.3],
     url: 'https://krewhq.in',
     urlLabel: 'krewhq.in',
-    featured: true,
   },
   {
-    id: 'skrip',
-    title: 'SKRIP',
-    lane: 'labs',
-    category: 'KP Labs · Secure Script Distribution',
-    year: '2026',
-    status: 'Studio',
-    tagline: 'NDA-gated, watermarked, multilingual script sharing with reviewer telemetry.',
-    summary:
-      'The Distribute pillar of KP Labs. Built so writers and producers can share sensitive screenplays safely with dynamic watermarking, version control, NDA gates, and multilingual ingestion.',
-    role: 'Founder & Architect',
-    highlights: [
-      'Dynamic per-reviewer watermarking & NDA gates',
-      'Version tracking & reviewer activity logs',
-      'Multilingual script ingestion',
-    ],
-    stack: ['Document Security', 'Watermarking', 'Access Control'],
-  },
-  {
-    id: 'kpfx',
-    title: 'KPFX',
-    lane: 'labs',
-    category: 'KP Labs · VFX Pipeline & Studio',
-    year: '2026',
-    status: 'Studio',
-    tagline: 'Boutique VFX operation with a custom pipeline, EXR round-tripping, and shot ledger.',
-    summary:
-      'Born from supervising 3,000+ shots on Kingston. KPFX runs lean, high-precision clean-up, CG, and DI-ready EXR deliveries backed by a custom review dashboard and shot cost ledger.',
-    role: 'Founder & VFX Supervisor',
-    highlights: [
-      'Full-size, in-motion internal QC before DI delivery',
-      'Automated EXR return pipeline & shot review dashboard',
-      'Active commercial & feature VFX deliveries',
-    ],
-    stack: ['EXR Pipeline', 'Review Dashboard', 'VFX Supervision'],
-  },
-  {
-    id: 'kp-edit-bot',
-    title: 'KP Edit Bot & Radaan Event Works',
-    lane: 'labs',
-    category: 'KP Labs · Automated Edit Tooling',
+    id: 'skrip-editbot',
+    title: 'SKRIP & KP Edit Bot',
+    branch: 'labs',
+    company: 'KP Labs',
+    category: 'KP Labs · Vault & Edit Automation',
     year: '2026',
     status: 'Delivered',
-    tagline: 'Custom edit-assembly automation powering high-volume event showreel workflows.',
+    tagline: 'NDA-gated watermarked script vault + automated showreel edit tooling.',
     summary:
-      'Built KP Edit Bot to accelerate archival assembly, pacing, and cutdown generation for Radaan Mediaworks event showreels and tribute reels (note: actual showreel videos remain private/unreleased).',
-    role: 'Creator & Editor',
+      'SKRIP (The Vault) handles secure multilingual script distribution with dynamic watermarking. KP Edit Bot powers automated timeline assembly for Radaan event showreel workflows (videos remain private).',
+    role: 'Creator & Architect',
     highlights: [
-      'Automated archival assembly via KP Edit Bot',
-      'Delivered event showreel & branding packages for Radaan',
-      'Bridges editorial instinct with scripted timeline automation',
+      'Dynamic per-reviewer watermarking & NDA gates',
+      'KP Edit Bot accelerating Radaan event showreel assembly',
     ],
-    stack: ['Edit Automation', 'NLE Scripting', 'Showreel Direction'],
+    stack: ['Document Security', 'NLE Automation', 'Watermarking'],
+    pos: [4.8, 2.5, 1.6],
   },
   {
     id: 'vecktor',
-    title: 'VECKTOR',
-    lane: 'quant',
-    category: 'Quant & Algorithmic Execution',
+    title: 'VECKTOR & RupiApp',
+    branch: 'labs',
+    company: 'KP Labs',
+    category: 'Quant & Fintech Engineering',
     year: '2026',
     status: 'Live',
-    tagline: 'Algorithmic trading infrastructure with live Delta Exchange execution.',
+    tagline: 'Live Delta Exchange algorithmic execution engine + fintech prototypes.',
     summary:
-      'Technical co-founder alongside strategy lead Kirubakaran. VECKTOR is a disciplined algorithmic execution platform running live strategies with strict risk controls and modular strategy specs.',
+      'Technical co-founder on VECKTOR (vecktor.in) alongside strategy lead Kirubakaran, running live execution on Delta Exchange, plus experimental fintech builds like RupiApp.',
     role: 'Technical Co-Founder',
     highlights: [
-      'Live execution pipeline on Delta Exchange',
+      'Live algorithmic execution on Delta Exchange',
       'Clean separation between strategy logic and execution infra',
-      'Built for low-latency reliability and observability',
     ],
     stack: ['Python', 'Execution Engine', 'Delta Exchange API'],
+    pos: [3.6, 3.2, -0.7],
     url: 'https://vecktor.in',
     urlLabel: 'vecktor.in',
-    featured: true,
   },
   {
-    id: 'rupiapp',
-    title: 'RupiApp',
-    lane: 'quant',
-    category: 'Fintech & Personal Finance Tooling',
-    year: 'Archive',
-    status: 'Prototype',
-    tagline: 'Clean personal finance and rupee-flow utility built in the KP Labs sandbox.',
-    summary:
-      'An experimental fintech build exploring crisp, zero-clutter financial tracking and fast mobile-first interactions.',
-    role: 'Builder',
-    highlights: ['Minimalist financial UX', 'Rapid prototype architecture'],
-    stack: ['TypeScript', 'Product Design'],
-  },
-  {
-    id: 'radaan-tv',
-    title: 'Radaan.tv',
-    lane: 'web',
-    category: 'Public Platform · Media & Entertainment',
+    id: 'web-3d',
+    title: 'Radaan.tv · Kiru Web · Anamalai',
+    branch: 'labs',
+    company: 'KP Labs',
+    category: 'Public Platforms & Three.js 3D',
     year: '2026',
     status: 'Live',
-    tagline: 'Complete digital rebuild for Radaan Mediaworks’ flagship web presence.',
+    tagline: 'Radaan Mediaworks rebuild, Kiru personal site, and Three.js Anamalai Forest.',
     summary:
-      'Re-engineered and launched Radaan.tv to showcase decades of television, film, and digital media production with modern performance and editorial clarity.',
-    role: 'Lead Architect & Builder',
+      'Public web and 3D engineering from KP Labs: full rebuild of Radaan.tv, bespoke personal site for quant strategist Kirubakaran, and an explorable Three.js Western Ghats forest.',
+    role: 'Architect & Creative Technologist',
     highlights: [
-      'Full platform rebuild and production launch',
-      'Showcase for Radaan Mediaworks’ catalog and digital channels',
-      'Part of ongoing digital & YouTube creative work with Radaan',
+      'Radaan.tv — flagship Radaan Mediaworks web rebuild',
+      'Kiru Personal Website — bespoke dark editorial build',
+      'Anamalai Forest — explorable Three.js 3D environment',
     ],
-    stack: ['Web Architecture', 'UI/UX', 'Production Deployment'],
+    stack: ['Three.js', 'React', 'WebGL', 'Web Architecture'],
+    pos: [5.2, 4.3, 0.9],
     url: 'https://radaan.tv',
     urlLabel: 'radaan.tv',
-    featured: true,
-  },
-  {
-    id: 'kiru-web',
-    title: 'Kiru Personal Website',
-    lane: 'web',
-    category: 'Public Platform · Personal Portfolio',
-    year: '2026',
-    status: 'Live',
-    tagline: 'Bespoke personal website engineered for quant strategist Kirubakaran.',
-    summary:
-      'Designed and built a sharp, high-contrast personal web presence for Kirubakaran (strategy lead at VECKTOR), translating quantitative thinking into a clean editorial layout.',
-    role: 'Designer & Developer',
-    highlights: [
-      'Custom typography and minimal dark-mode architecture',
-      'Built for speed, clarity, and zero bloat',
-    ],
-    stack: ['React', 'Tailwind CSS', 'Motion'],
-  },
-  {
-    id: 'anamalai-forest',
-    title: 'Anamalai Forest',
-    lane: 'web',
-    category: 'Interactive 3D · WebGL / Three.js',
-    year: '2026',
-    status: 'Prototype',
-    tagline: 'Explorable 3D Three.js forest environment inspired by the Western Ghats.',
-    summary:
-      'An interactive WebGL exploration built with Three.js, experimenting with atmospheric lighting, terrain depth, and real-time browser rendering of the Anamalai hills.',
-    role: 'Creative Technologist',
-    highlights: [
-      'Real-time 3D scene in Three.js',
-      'Atmospheric fog, terrain, and camera navigation',
-    ],
-    stack: ['Three.js', 'WebGL', 'JavaScript'],
-    url: 'https://github.com/pkamalssn/anamalai-forest',
-    urlLabel: 'github.com/pkamalssn/anamalai-forest',
   },
 ];
